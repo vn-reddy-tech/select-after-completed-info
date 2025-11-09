@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cascading Dropdown Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    select, button {
+      padding: 8px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Cascading Dropdown Example</h2>
+
+  <!-- First dropdown -->
+  <label for="inputType">Select Type of Input:</label><br>
+  <select id="inputType" onchange="updateOptions()">
+    <option value="">-- Choose Type --</option>
+    <option value="text">Text</option>
+    <option value="number">Number</option>
+    <option value="date">Date</option>
+  </select><br>
+
+  <!-- Second dropdown -->
+  <label for="inputOption">Select Option:</label><br>
+  <select id="inputOption">
+    <option value="">-- Choose Option --</option>
+  </select><br>
+
+  <!-- Submit button -->
+  <button onclick="submitSelection()">Submit</button>
+
+  <!-- Display result -->
+  <div id="result"></div>
+
+  <script>
+    // Object with cascading options
+    const optionsData = {
+      text: ["Name", "Email", "Address"],
+      number: ["Age", "Salary", "Quantity"],
+      date: ["Birthdate", "Joining Date", "Deadline"]
+    };
+
+    // Update the second dropdown based on the first selection
+    function updateOptions() {
+      const inputType = document.getElementById("inputType").value;
+      const inputOption = document.getElementById("inputOption");
+
+      // Clear old options
+      inputOption.innerHTML = '<option value="">-- Choose Option --</option>';
+
+      if (optionsData[inputType]) {
+        optionsData[inputType].forEach(option => {
+          const opt = document.createElement("option");
+          opt.value = option.toLowerCase().replace(/\s+/g, "_");
+          opt.textContent = option;
+          inputOption.appendChild(opt);
+        });
+      }
+    }
+
+    // Handle the submit button click
+    function submitSelection() {
+      const type = document.getElementById("inputType").value;
+      const option = document.getElementById("inputOption").value;
+      const result = document.getElementById("result");
+
+      if (!type || !option) {
+        result.style.color = "red";
+        result.textContent = "Please select both type and option.";
+        return;
+      }
+
+      result.style.color = "green";
+      result.textContent = `You selected: ${type.toUpperCase()} → ${option.replace(/_/g, " ")}`;
+    }
+  </script>
+
+</body>
+</html>
